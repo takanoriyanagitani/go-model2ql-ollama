@@ -1,0 +1,67 @@
+input LoadModelInput {
+	model: String!
+}
+
+type LoadModelOutput {
+	model: String!
+	created: String!
+}
+
+input UnloadModelInput {
+	model: String!
+}
+
+type UnloadModelOutput {
+	model: String!
+	created: String!
+}
+
+input ListModelInput {
+	namePattern: String = "."
+}
+
+type ListModelOutput {
+	model: String!
+	modified: String!
+	size: Int!
+	digest: String!
+}
+
+input DeleteModelInput {
+	model: String!
+}
+
+enum DeleteModelErrorKind {
+	UNSPECIFIED
+	NOT_FOUND
+}
+
+type DeleteModelOutput {
+	kind: DeleteModelErrorKind!
+	message: String
+}
+
+input ListRunningModelInput {
+	namePattern: String = "."
+}
+
+type ListRunningModelOutput {
+	model: String!
+	expires: String!
+	size: Int!
+	size_vram: Int!
+	digest: String!
+}
+
+type Query {
+	listModel(filter: ListModelInput): [ListModelOutput!]!
+	listRunningModel(filter: ListRunningModelInput): [ListRunningModelOutput!]!
+}
+
+type Mutation {
+	loadModel(input: LoadModelInput!): LoadModelOutput!
+
+	unloadModel(input: UnloadModelInput!): UnloadModelOutput!
+
+	deleteModel(input: DeleteModelInput!): DeleteModelOutput!
+}
